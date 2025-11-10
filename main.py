@@ -12,7 +12,7 @@ data = {
     '最小焦距': [12, 45, 50, 24, 35, 70, 420, 1250],
     '最大焦距': [24, 45, 50, 70, 35, 300, 800, 1250],
     '最大光圈最大': [4.5, 1.7, 1.4, 4.0, 1.4, 5.6, 8.0, 22.0],
-    '最大光圈最小': [5.6, 1.7, 1.4, 4.0, 1.4, 5.6, 8.0, 22.0],
+    '最大光圈最小': [5.6, 1.7, 1.4, 4.0, 1.4, 8, 8.0, 22.0],
 }
 
 all_focal_lengths = sorted(set(data['最小焦距'] + data['最大焦距']))
@@ -28,10 +28,12 @@ for i, row in df.iterrows():
     width = row['最大焦距'] - row['最小焦距']
     if width == 0:
         width = math.log(row['最小焦距'], 35)
-    height = math.log(row['最大光圈最大'], 4)
-    plt.barh(y=y, height=height, left=row['最小焦距'], width=width)
+    height = row["最大光圈最小"] - row["最大光圈最大"]
+    if height == 0:
+        height = math.log(row['最大光圈最大'], 4)
+    plt.barh(y=y, height=height, left=row['最小焦距'], width=width, align='edge')
     plt.text(row['最小焦距'] + width / 2, y,
-             f"{row['镜头']}", ha='center', va='center')
+             f"{row['镜头']}", ha='center', va='bottom')
 
 plt.xlabel("焦距 (mm)")
 
